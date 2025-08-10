@@ -1,0 +1,38 @@
+{
+  "description": "Расширение для анализа информации на auto.ria",
+  "manifest_version": 2,
+  "name": "firefox-extension-auto-ria",
+  "version": "1.0",
+  "homepage_url": "https://github.com/ZVanoZ/firefox-extension-auto-ria",
+  "permissions": [
+    "activeTab"
+  ],
+  "web_accessible_resources": [
+    "icons/*"
+  ],
+  "icons": {
+    "32": "icons/car-sale/32x32.png",
+    "48": "icons/car-sale/48x48.png",
+    "512": "icons/car-sale/512x512.png"
+  },
+  "background": {
+    "scripts": [
+      "background/index.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.auto.ria.com/*"
+      ],
+      "js": [
+        "content_scripts/index.js"
+      ]
+    }
+  ],
+  "browser_action": {
+    "default_icon": "icons/car-sale/32x32.png",
+    "default_title": "auto-ria helper",
+    "default_popup": "browser_action/popup/index.html"
+  }
+}
